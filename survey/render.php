@@ -7,10 +7,10 @@ log_mark("-------------- Start of Render --------------");
 
 handle_warnings();
 
-require_once(app_file('include/logger.php'));
-require_once(app_file('include/survey_content.php'));
-require_once(app_file('include/questions.php'));
-require_once(app_file('include/question/types.php'));
+require_once(app_file('core/logger.php'));
+require_once(app_file('core/survey_content.php'));
+require_once(app_file('core/questions.php'));
+require_once(app_file('core/question/types.php'));
 require_once(app_file('survey/markdown.php'));
 
 /**
