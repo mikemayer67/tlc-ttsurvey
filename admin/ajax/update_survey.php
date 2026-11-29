@@ -3,10 +3,10 @@ namespace tlc\tts;
 
 if(!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry attempt: ".__FILE__); die(); }
 
-require_once(app_file('include/logger.php'));
-require_once(app_file('include/survey_content.php'));
+require_once(app_file('core/logger.php'));
+require_once(app_file('core/survey_content.php'));
 require_once(app_file('admin/update_survey.php'));
-require_once(app_file('include/ajax.php'));
+require_once(app_file('core/ajax.php'));
 
 validate_ajax_nonce('admin-surveys');
 
