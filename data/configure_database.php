@@ -315,8 +315,8 @@ function run_sql_script(PDO $pdo, string $version, string $sql_script)
 
 /**
  * Wrapper around the execution of a PHP support script 
- *   The script must define a function named run_script that takes a single 
- *   PDO instance as its argument.
+ *   The script must assign a function to the variable $config_script.
+ *   This funciton must take a single PDO instance as its argument.
  * @param PDO $pdo 
  * @param string $version 
  * @param string $php_script 
