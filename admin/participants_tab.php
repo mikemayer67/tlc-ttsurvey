@@ -8,7 +8,7 @@ $nonce = gen_nonce('admin-participants');
 require_once(app_file('admin/elements.php'));
 require_once(app_file('include/surveys.php'));
 require_once(app_file('include/users.php'));
-require_once(app_file('include/timestamps.php'));
+require_once(app_file('utils/timestamps.php'));
 
 $active_survey_id    = active_survey_id();
 $active_survey_title = active_survey_title() ?? "No active survey";

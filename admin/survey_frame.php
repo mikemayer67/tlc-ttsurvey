@@ -51,9 +51,12 @@ $hints = [
       'For multiple choice questions, this is the list of options available to choose from. '.
       'There must be at least one option provided for the question to be valid.  Ideally, there '.
       'will be more than one option.  Otherwise, consider using a Simple Checkbox question.'.
-      '<p class="editor-only"><b>Click</b> in the option entry a list of available options</p>'.
+      '<p class="editor-only"><b>Click</b> in the box above to reveal/hide the lists of available options</p>'.
       '<p class="editor-only"><b>Drag/Drop</b> options to reorder how they will be displayed in the survey.</p>'.
-      '<p class="editor-only"><b>Click</b> on the <b>x</b> next any given option to remove it from the list</p>'
+      '<p class="editor-only"><b>Click</b> on the <b>x</b> next any given option to remove it from the list</p>'.
+      'Background'.
+      '<p style="pad-top:3px;"><b>White</b>: question specfic option</p>'.
+      '<p style="pad-top:3px;"><b>Gray</b>: general use option</p>'
     ),
     'other' => (
       '<b>This field is optional.</b> If the checkbox is selected, the survey will provide the participant ' .
@@ -260,12 +263,50 @@ function add_options_entry($kwargs=[])
   $hint_id = 'options-entry-hint';
 
   echo "<div class='options label' data-hint='$hint_id'><span>$label:</span></div>";
+
   echo "<div class='options value'>";
   echo "  <div class='selected'></div>";
   echo "  <span class='error'></span>";
-  echo "  <div class='pool'><button class='add' type='button'>+</button></div>";
   echo "  <div id='$hint_id' class='hint'>$hint</div>";
+  echo "  <div id='option-entry-buttons'>";
+  echo "    <button id='add-new-option'>Create New Option</button>";
+  echo "    <label class='toggle-pool'>";
+  echo "      <input type='checkbox' class='toggle-pool'>";
+  echo "      <span class='show'>Show</span><span class='hide'>Hide</span>";
+  echo "      Available Options";
+  echo "    </label>";
+  echo "  </div>";
+  echo "  <div class='pool'></div>";
   echo "</div>";
+}
+
+function add_option_editor($kwargs=[])
+{
+  echo "<dialog id='option-editor' class='modal'>";
+  echo "  <form method='dialog'>";
+  echo "    <div class='prompt'></div>";
+  echo "    <div class='label'>Wording</div>";
+  echo "    <input id='option-text' type='text' placeholder='how option will appear on the survey'></label>";
+  echo "    <div class='wordcount'>xxx/yyy</div>";
+  echo "    <div class='label'>Scope</div>";
+  echo "    <div class='locked scope'></div>";
+  echo "    <div class='radio scope'>";
+  echo "      <label class='radio'>";
+  echo "        <input type='radio' id='option-is-common' name='scope' value='common'>";
+  echo "        Common use <i>(available to multiple questions)</i>";
+  echo "      </label></div>";
+  echo "    <div class='radio scope'>";
+  echo "      <label class='radio'>";
+  echo "        <input type='radio' id='option-is-specific' name='scope' value='specific'>";
+  echo "        Question specific (intended for this question only)";
+  echo "      </label></div>";
+  echo "    <div class='submit-bar'>";
+  echo "      <button type='submit' id='option-ok' value='ok'>OK</button>";
+  echo "      <button type='submit' id='option-cancel' value='cancel' formnovalidate>Cancel</button>";
+  echo "    </div>";
+  echo "  </form>";
+
+  echo "</dialog>";
 }
 
 function add_other_input($wargs=[])

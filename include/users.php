@@ -312,7 +312,7 @@ class User {
     // Only one active reset request at a time
     MySQLExecute("delete from tlc_srv_reset_tokens where userid=?",'s',$this->_userid);
     if($from_wordlist) {
-      require_once(app_file('include/token_words.php'));
+      require_once(app_file('utils/token_words.php'));
       $adj  = $adj4_txt[array_rand($adj4_txt)];
       $noun = $noun6_txt[array_rand($noun6_txt)];
       $token = strtoupper($adj . $noun);

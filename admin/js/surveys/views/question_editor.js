@@ -1,6 +1,6 @@
 import { deepCopy, update_character_count, validate_markdown } from '../../utils.js';
 import ui_config         from './ui_config.js';
-import option_controller from './options.js'
+import OptionController from './options.js'
 
 function input_error(key,value) 
 {
@@ -118,7 +118,7 @@ export default function init(ce,controller)
     clear_error: clear_error,
   };
 
-  const _options = option_controller(ce,controller,self);
+  const _options = OptionController(ce,controller,self);
 
 
   const _show_handlers = {
@@ -141,7 +141,7 @@ export default function init(ce,controller)
     .on('blur',handle_input_change)
     .on('change',handle_input_change);
 
-  _box.find('input[type=checkbox]')
+  _box.find('input[type=checkbox]').not('.toggle-pool')
     .on('blur',handle_checkbox)
     .on('change',handle_checkbox);
 
