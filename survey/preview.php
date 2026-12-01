@@ -24,19 +24,20 @@ $userid = active_userid();
 start_preview_page($survey_title,$userid,$preview_js);
 
 $img=img_uri("icons8/info.png");
-echo(" <!-- Preview Lock Modal -->");
-echo(" <div class='preview modal' id='preview-lock-modal'>");
-echo("   <div class='content'>");
-echo("     <img src='$img'>");
-echo("     <div class='text-box'>");
-echo("       <p class='line one'></p>");
-echo("       <p class='line two'></p>");
-echo("     </div>");
-echo("     <div class='buttons'>");
-echo("       <button class='confirm'>OK</button>");
-echo("     </div>");
-echo("   </div>");
-echo(" </div>");
+echo "<dialog id='preview-lock-modal' class='modal'>";
+echo "  <form method='dialog'>";
+echo "    <div class='content'>";
+echo "      <img src='$img'>";
+echo "      <div class='text-box'>";
+echo "        <p class='line one'></p>";
+echo "        <p class='line two'></p>";
+echo "      </div>";
+echo "      <div class='buttons'>";
+echo "        <button type='submit'>OK</button>";
+echo "      </div>";
+echo "    </div>";
+echo "  </form>";
+echo "</dialog>";
 
 
 render_survey('preview',$content);

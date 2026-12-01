@@ -305,7 +305,6 @@ function add_option_editor($kwargs=[])
   echo "      <button type='submit' id='option-cancel' value='cancel' formnovalidate>Cancel</button>";
   echo "    </div>";
   echo "  </form>";
-
   echo "</dialog>";
 }
 

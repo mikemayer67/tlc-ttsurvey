@@ -1,16 +1,25 @@
 import AdminLock from '../../admin/js/admin_lock.js';
 
+/**
+ * Controller for the a
+ */
+
 function preview_alert(line_one,line_two,ok_callback=null)
 {
-  const pam = $('#preview-lock-modal');
+  console.log("preview_alert('"+line_one+"', '"+line_two+"')");
+  const $plm = $('#preview-lock-modal');
+  const plm = $plm[0];
 
-  pam.find('.line.one').html(line_one);
-  pam.find('.line.two').html(line_two);
-  pam.find('button').prop('disabled',false).off('click').on('click',function() {
-    pam.hide();
+  $plm.find('.line.one').html(line_one);
+  $plm.find('.line.two').html(line_two);
+  $plm.find('button').off('click').on('click',function() {
+    plm.close();
     if(ok_callback) { ok_callback(); }
   });
-  pam.show();
+  
+  if(!plm.open) { 
+    plm.showModal(); 
+  }
 }
 
 let _admin_lock = AdminLock(
