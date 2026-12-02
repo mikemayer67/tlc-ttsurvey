@@ -228,7 +228,7 @@ export default function init(ce,controller)
     const new_value     = $(this).val();
     const old_value     = controller.cur_question_data(_cur_id,key);
 
-    create_select_undo(new_value,old_value,tgt);
+    create_or_update_select_undo(new_value,old_value,tgt);
     ce.controller.update_question_data(_cur_id, key, new_value);
     $(document).trigger('SurveyWasModified');
   }
@@ -487,8 +487,7 @@ export default function init(ce,controller)
 
     if( can_accumulate ) {
       // Modify the current undo action rather than creating a new one.
-      cur_undo.new_value = value
-
+      cur_undo.new_value = value;
       // But, if the new value is the same as the original value, the user has manually
       //   performed the undo. Pop the action off the undo stack.
       if(cur_undo.new_value === cur_undo.old_value) {
@@ -597,49 +596,56 @@ export default function init(ce,controller)
     });
   }
 
-  function create_select_undo(new_value, old_value, select_ce)
+  function create_or_update_select_undo(new_value, old_value, select_ce)
   {
-    const key = select_ce.data('key');
-
     const cur_undo   = ce.undo_manager.head();
+
+    const key = select_ce.data('key');
     const action_key = 'change-' + key;
 
-    const reverts_prior = ( cur_undo &&
-      ( cur_undo.action === action_key ) &&
-      ( cur_undo.question_id === _cur_id   ) && 
-      ( cur_undo.old_value === new_value )
+    const can_accumulate = (
+      ( cur_undo?.action === action_key ) &&
+      ( cur_undo?.question_id === _cur_id )
     );
 
-    if( reverts_prior && (cur_undo?.reverts_prior) ) {
-      ce.undo_manager.pop(cur_undo);
-      return;
-    }
-
-    ce.undo_manager.add({
-      action: action_key,
-      question_id: _cur_id,
-      new_value: new_value,
-      old_value: old_value,
-      reverts_prior: reverts_prior,
-      undo() {
-        setTimeout(() => { 
-          controller.select_question(this.question_id);
-          select_ce.val(this.old_value);
-          controller.update_question_data(this.question_id,key,this.old_value);
-          $(document).trigger('SurveyWasModified');
-        }, 100);
-      },
-      redo() {
-        controller.select_question(this.question_id);
-        setTimeout(() => { 
-          controller.select_question(this.question_id);
-          select_ce.val(this.new_value);
-          controller.update_question_data(this.question_id,key,this.new_value);
-
-          $(document).trigger('SurveyWasModified');
-        }, 100);
+    if( can_accumulate ) {
+      // Modify the current undo action rather than creating a new one.
+      cur_undo.new_value = new_value;
+      // But, if the new value is the same as the original value, the user has manually
+      //   performed the undo.  Pop the action off the undo stack.
+      if(cur_undo.new_value === cur_undo.old_value) {
+        ce.undo_manager.pop(cur_undo);
       }
-    });
+    }
+    else {
+      // accumulation not allowed, create a new undo action
+
+      function apply_action(question_id,value)
+      {
+        select_ce.val(value);
+        controller.update_question_data(question_id,key,value);
+        $(document).trigger('SurveyWasModified');
+      }
+
+      ce.undo_manager.add({
+        action: action_key,
+        question_id: _cur_id,
+        old_value: old_value,
+        new_value: new_value,
+        undo() {
+          controller.select_question(this.question_id);
+          setTimeout(() => {
+            apply_action(this.question_id, this.old_value);
+          }, 100);
+        },
+        redo() {
+          controller.select_question(this.question_id);
+          setTimeout(() => {
+            apply_action(this.question_id, this.new_value);
+          }, 100);
+        },
+      });
+    };
   }
 
   // Finally, return the question editor public interface 

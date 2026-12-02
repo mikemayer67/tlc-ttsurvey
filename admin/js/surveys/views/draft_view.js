@@ -8,7 +8,8 @@ export default function init(ce)
 
   async function block_survey_select()
   {
-    if( !is_dirty() ) { return Promise.resolve(false); }
+//    if( !is_dirty() ) { return Promise.resolve(false); }
+    if( !is_dirty() ) { return false; }
 
     return new Promise((resolve) =>  {
       var tsm = $('#tab-switch-modal');
