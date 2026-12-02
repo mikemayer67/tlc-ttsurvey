@@ -6,8 +6,8 @@ if(!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry atte
 $nonce = gen_nonce('admin-settings');
 
 require_once(app_file('admin/elements.php'));
-require_once(app_file('core/users.php'));
-require_once(app_file('core/issue_reporter.php'));
+require_once(app_file('shared/users.php'));
+require_once(app_file('shared/issue_reporter.php'));
 
 $users = ['' => "--nobody--"];
 foreach(User::all_users() as $user) {

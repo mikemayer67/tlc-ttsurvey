@@ -3,10 +3,10 @@ namespace tlc\tts;
 
 if(!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry attempt: ".__FILE__); die(); }
 
-require_once(app_file('core/cookiejar.php'));
-require_once(app_file('core/users.php'));
-require_once(app_file('core/surveys.php'));
-require_once(app_file('core/ajax.php'));
+require_once(app_file('shared/cookiejar.php'));
+require_once(app_file('shared/users.php'));
+require_once(app_file('shared/surveys.php'));
+require_once(app_file('shared/ajax.php'));
 
 require_once(app_file('survey/submitted.php'));  // for send_confirmation_email
 

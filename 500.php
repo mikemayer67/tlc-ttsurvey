@@ -3,9 +3,9 @@ namespace tlc\tts;
 
 if(!defined('APP_DIR')) { define('APP_DIR',dirname(__file__)); }
 
-require_once(APP_DIR.'/core/init.php');
-require_once(app_file('core/elements.php'));
-require_once(app_file('core/settings.php'));
+require_once(APP_DIR.'/shared/init.php');
+require_once(app_file('shared/elements.php'));
+require_once(app_file('shared/settings.php'));
 
 define('RENDERING_ERR_PHP',true);
 

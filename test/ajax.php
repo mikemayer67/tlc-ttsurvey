@@ -25,11 +25,11 @@ if($test === 'get')
 }
 elseif($test === 'all') 
 {
-  require_once(app_file('core/elements.php'));
+  require_once(app_file('shared/elements.php'));
 
   start_header('AJAX Testing');
   $vr = rand();
-  echo "<script src='js/jquery-3.7.1.min.js'></script>";
+  echo "<script src='shared/js/jquery.js'></script>";
   echo "<script type='module' src='test/ajax.js'></script>";
   echo "<link rel='stylesheet' type='text/css' href='test/ajax.css?v=$vr'>";
   end_header();

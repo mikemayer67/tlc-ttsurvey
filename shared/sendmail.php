@@ -8,10 +8,10 @@ use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
 
 require_once(app_file('vendor/autoload.php'));
-require_once(app_file('core/logger.php'));
-require_once(app_file('core/settings.php'));
-require_once(app_file('core/users.php'));
-require_once(app_file('core/roles.php'));
+require_once(app_file('shared/logger.php'));
+require_once(app_file('shared/settings.php'));
+require_once(app_file('shared/users.php'));
+require_once(app_file('shared/roles.php'));
 
 class SendmailFailure extends \Exception {}
 

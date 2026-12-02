@@ -5,7 +5,7 @@ use mysqli_sql_exception;
 
 if(!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry attempt: ".__FILE__); die(); }
 
-require_once(app_file("core/db.php"));
+require_once(app_file("shared/db.php"));
 
 class AccessTokens
 {
