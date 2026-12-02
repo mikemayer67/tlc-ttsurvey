@@ -5,11 +5,11 @@ use InvalidArgumentException;
 use mysqli_sql_exception;
 
 if(!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry attempt: ".__FILE__); die(); }
-require_once(app_file('core/db.php'));
-require_once(app_file('core/logger.php'));
-require_once(app_file('core/surveys.php'));
-require_once(app_file('core/survey_content.php'));
-require_once(app_file('core/question/flags.php'));
+require_once(app_file('shared/db.php'));
+require_once(app_file('shared/logger.php'));
+require_once(app_file('shared/surveys.php'));
+require_once(app_file('shared/survey_content.php'));
+require_once(app_file('shared/question/flags.php'));
 
 class FailedToUpdate extends \Exception {}
 class ContentError extends \Exception {}

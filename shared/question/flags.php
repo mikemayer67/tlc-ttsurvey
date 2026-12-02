@@ -3,9 +3,9 @@ namespace tlc\tts;
 
 if(!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry attempt: ".__FILE__); die(); }
 
-require_once(app_file('core/db.php'));
-require_once(app_file('core/question/types.php'));
-require_once(app_file('core/question/layout.php'));
+require_once(app_file('shared/db.php'));
+require_once(app_file('shared/question/types.php'));
+require_once(app_file('shared/question/layout.php'));
 
 class QuestionFlags {
   const MASK_LEFT_RIGHT = 0x0001;  // 0:LEFT  1:RIGHT

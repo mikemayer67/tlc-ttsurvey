@@ -6,10 +6,10 @@ if(!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry atte
 $nonce = gen_nonce('admin-roles');
 
 require_once(app_file('admin/elements.php'));
-require_once(app_file('core/users.php'));
-require_once(app_file('core/roles.php'));
-require_once(app_file('core/settings.php'));
-require_once(app_file('core/sort_keys.php'));
+require_once(app_file('shared/users.php'));
+require_once(app_file('shared/roles.php'));
+require_once(app_file('shared/settings.php'));
+require_once(app_file('shared/sort_keys.php'));
 
 $users = array();
 foreach(User::all_users() as $user) {

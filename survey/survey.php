@@ -3,12 +3,12 @@ namespace tlc\tts;
 
 if(!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry attempt: ".__FILE__); die(); }
 
-require_once(app_file('core/users.php'));
-require_once(app_file('core/status.php'));
-require_once(app_file('core/responses.php'));
-require_once(app_file('core/surveys.php'));
-require_once(app_file('core/survey_content.php'));
-require_once(app_file('utils/timestamps.php'));
+require_once(app_file('shared/users.php'));
+require_once(app_file('shared/status.php'));
+require_once(app_file('shared/responses.php'));
+require_once(app_file('shared/surveys.php'));
+require_once(app_file('shared/survey_content.php'));
+require_once(app_file('shared/utils/timestamps.php'));
 require_once(app_file('survey/elements.php'));
 require_once(app_file('survey/render.php'));
 

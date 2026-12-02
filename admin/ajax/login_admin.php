@@ -3,12 +3,12 @@ namespace tlc\tts;
 
 if(!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry attempt: ".__FILE__); die(); }
 
-require_once(app_file('core/logger.php'));
-require_once(app_file('core/validation.php'));
-require_once(app_file('core/cookiejar.php'));
-require_once(app_file('core/users.php'));
-require_once(app_file('core/roles.php'));
-require_once(app_file('core/ajax.php'));
+require_once(app_file('shared/logger.php'));
+require_once(app_file('shared/validation.php'));
+require_once(app_file('shared/cookiejar.php'));
+require_once(app_file('shared/users.php'));
+require_once(app_file('shared/roles.php'));
+require_once(app_file('shared/ajax.php'));
 
 validate_ajax_nonce('admin-login');
 

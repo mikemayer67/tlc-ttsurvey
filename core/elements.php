@@ -3,13 +3,13 @@ namespace tlc\tts;
 
 if(!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry attempt: ".__FILE__); die(); }
 
-require_once(app_file('core/settings.php'));
-require_once(app_file('core/surveys.php'));
-require_once(app_file('core/status.php'));
-require_once(app_file('core/cookiejar.php'));
-require_once(app_file('core/users.php'));
-require_once(app_file('core/roles.php'));
-require_once(app_file('core/imagelib.php'));
+require_once(app_file('shared/settings.php'));
+require_once(app_file('shared/surveys.php'));
+require_once(app_file('shared/status.php'));
+require_once(app_file('shared/cookiejar.php'));
+require_once(app_file('shared/users.php'));
+require_once(app_file('shared/roles.php'));
+require_once(app_file('shared/imagelib.php'));
 
 function safe_html(string $string): string {
   return htmlspecialchars(
@@ -109,7 +109,7 @@ function start_header($title=null)
 function add_js_resources($context="", $as_module=false)
 {
   $script_uris = [ 
-    js_uri('jquery-3.7.1.min'), 
+    js_uri('jquery'), 
     js_uri('jquery_helpers'),
   ];
   $module_uris = [];
@@ -119,7 +119,7 @@ function add_js_resources($context="", $as_module=false)
       if($as_module) { $module_uris[] = js_uri($context,$context); }
       else           { $script_uris[] = js_uri($context,$context); }
     }
-    if(file_exists(app_file("js/$context.js"))) {
+    if(file_exists(app_file("shared/js/$context.js"))) {
       if($as_module) { $module_uris[] = js_uri($context); }
       else           { $script_uris[] = js_uri($context); }
     }

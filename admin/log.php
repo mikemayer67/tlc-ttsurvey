@@ -5,7 +5,7 @@ if(!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry atte
 
 validate_and_retain_nonce('admin-log','GET');
 
-require_once(app_file('core/logger.php'));
+require_once(app_file('shared/logger.php'));
 
 $dest = $_REQUEST['log'] ?? 'newtab';
 

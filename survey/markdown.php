@@ -8,7 +8,7 @@ use League\CommonMark\CommonMarkConverter;
 use HTMLPurifier;
 use HTMLPurifier_Config;
 
-require_once(app_file('core/logger.php'));
+require_once(app_file('shared/logger.php'));
 
 handle_warnings();
 

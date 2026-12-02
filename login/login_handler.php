@@ -3,12 +3,12 @@ namespace tlc\tts;
 
 if(!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry attempt: ".__FILE__); die(); }
 
-require_once(app_file('/core/cookiejar.php'));
-require_once(app_file('/core/redirect.php'));
-require_once(app_file('/core/status.php'));
-require_once(app_file('core/logger.php'));
-require_once(app_file('core/users.php'));
-require_once(app_file('core/login.php'));
+require_once(app_file('/shared/cookiejar.php'));
+require_once(app_file('/shared/redirect.php'));
+require_once(app_file('/shared/status.php'));
+require_once(app_file('shared/logger.php'));
+require_once(app_file('shared/users.php'));
+require_once(app_file('shared/login.php'));
 
 // Note that all the logic in this file is wrapped up in functions...
 //   the very last action in this file is execute the main entry point for 
@@ -77,7 +77,7 @@ function handle_login_with_token(string $userid_token)
   // try to resume with provided userid/token
   //   if not, raise an exception
   if(!resume_survey_as($userid,$token)) {
-    require_once(app_file('core/cookiejar.php'));
+    require_once(app_file('shared/cookiejar.php'));
     CookieJar::forget_access_token($userid);
     throw new BadInput("Access token for $userid is no longer valid");
   } 

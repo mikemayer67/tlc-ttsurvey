@@ -3,10 +3,10 @@ namespace tlc\tts;
 
 if(!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry attempt: ".__FILE__); die(); }
 
-require_once(app_file('core/logger.php'));
-require_once(app_file('core/settings.php'));
-require_once(app_file('core/cookiejar.php'));
-require_once(app_file('core/users.php'));
+require_once(app_file('shared/logger.php'));
+require_once(app_file('shared/settings.php'));
+require_once(app_file('shared/cookiejar.php'));
+require_once(app_file('shared/users.php'));
 
 const LOCK_SETTING  = 'admin-lock';
 const LOCK_TOKEN    = 'admin-lock-token';

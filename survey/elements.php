@@ -3,8 +3,8 @@ namespace tlc\tts;
 
 if(!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry attempt: ".__FILE__); die(); }
 
-require_once(app_file('core/elements.php'));
-require_once(app_file('utils/timestamps.php'));
+require_once(app_file('shared/elements.php'));
+require_once(app_file('shared/utils/timestamps.php'));
 
 function start_survey_page($kwargs)
 {

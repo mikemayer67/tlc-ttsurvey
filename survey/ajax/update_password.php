@@ -5,11 +5,11 @@ if(!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry atte
 
 require(app_file('survey/ajax/validate.php'));
 
-require_once(app_file('core/users.php'));
-require_once(app_file('core/validation.php'));
-require_once(app_file('core/cookiejar.php'));
-require_once(app_file('core/login.php'));
-require_once(app_file('core/ajax.php'));
+require_once(app_file('shared/users.php'));
+require_once(app_file('shared/validation.php'));
+require_once(app_file('shared/cookiejar.php'));
+require_once(app_file('shared/login.php'));
+require_once(app_file('shared/ajax.php'));
 
 start_ob_logging();
 

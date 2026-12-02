@@ -3,8 +3,8 @@ namespace tlc\tts;
 
 if (!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry attempt: " . __FILE__); die(); }
 
-require_once(app_file('core/question/types.php'));
-require_once(app_file('core/question/layout.php'));
+require_once(app_file('shared/question/types.php'));
+require_once(app_file('shared/question/layout.php'));
 require_once(app_file('pdf/pdf_boxes.php'));
 
 

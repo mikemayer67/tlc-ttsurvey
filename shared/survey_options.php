@@ -3,7 +3,7 @@ namespace tlc\tts;
 
 if(!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry attempt: ".__FILE__); die(); }
 
-require_once(app_file('utils/set.php'));
+require_once(app_file('shared/utils/set.php'));
 
 /**
  * Class containing the details about a single selectable option.

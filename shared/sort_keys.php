@@ -3,7 +3,7 @@ namespace tlc\tts;
 
 if(!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry attempt: ".__FILE__); die(); }
 
-require_once(app_file('core/users.php'));
+require_once(app_file('shared/users.php'));
 
 /**
  * Creates a sortable key for the specified full name.

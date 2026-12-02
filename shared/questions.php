@@ -5,10 +5,10 @@ use LogicException;
 
 if(!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry attempt: ".__FILE__); die(); }
 
-require_once(app_file('core/question/types.php'));
-require_once(app_file('core/question/flags.php'));;
-require_once(app_file('core/question/layout.php'));
-require_once(app_file('core/question/traits.php'));
+require_once(app_file('shared/question/types.php'));
+require_once(app_file('shared/question/flags.php'));;
+require_once(app_file('shared/question/layout.php'));
+require_once(app_file('shared/question/traits.php'));
 
 /**
  * Base class for the translation of questions 
