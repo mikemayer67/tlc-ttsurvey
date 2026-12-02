@@ -3,9 +3,9 @@ namespace tlc\tts;
 
 if(!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry attempt: ".__FILE__); die(); }
 
-require_once(app_file('core/cookiejar.php'));
-require_once(app_file('core/roles.php'));
-require_once(app_file('core/elements.php'));
+require_once(app_file('shared/cookiejar.php'));
+require_once(app_file('shared/roles.php'));
+require_once(app_file('shared/elements.php'));
 require_once(app_file('admin/elements.php'));
 
 log_mark("-------------- Start of Admin Dashboard --------------");

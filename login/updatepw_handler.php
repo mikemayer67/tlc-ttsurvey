@@ -3,8 +3,8 @@ namespace tlc\tts;
 
 if(!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry attempt: ".__FILE__); die(); }
 
-require_once(app_file('core/users.php'));
-require_once(app_file('core/redirect.php'));
+require_once(app_file('shared/users.php'));
+require_once(app_file('shared/redirect.php'));
 
 clear_redirect();
 
@@ -79,7 +79,7 @@ function handle_updatepw_form()
   ;
 
   // update session and user access tokens
-  require_once(app_file('core/login.php'));
+  require_once(app_file('shared/login.php'));
   regen_active_token();
 }
 

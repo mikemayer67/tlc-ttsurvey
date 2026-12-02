@@ -1,4 +1,4 @@
-import Sortable from '../../../../js/sortable.esm.js';
+import Sortable from '../../../../shared/js/sortable.esm.js';
 import OptionEditor from './option_editor.js';
 
 /// <reference path="../data-types.js" />

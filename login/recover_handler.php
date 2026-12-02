@@ -3,12 +3,12 @@ namespace tlc\tts;
 
 if(!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry attempt: ".__FILE__); die(); }
 
-require_once(app_file('core/logger.php'));
-require_once(app_file('core/cookiejar.php'));
-require_once(app_file('core/redirect.php'));
-require_once(app_file('core/sendmail.php'));
-require_once(app_file('core/users.php'));
-require_once(app_file('core/validation.php'));
+require_once(app_file('shared/logger.php'));
+require_once(app_file('shared/cookiejar.php'));
+require_once(app_file('shared/redirect.php'));
+require_once(app_file('shared/sendmail.php'));
+require_once(app_file('shared/users.php'));
+require_once(app_file('shared/validation.php'));
 
 
 // Note that all the logic in this file is wrapped up in functions...

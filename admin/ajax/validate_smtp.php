@@ -8,9 +8,9 @@ use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
 
 require_once(app_file('vendor/autoload.php'));
-require_once(app_file('core/logger.php'));
-require_once(app_file('core/users.php'));
-require_once(app_file('core/ajax.php'));
+require_once(app_file('shared/logger.php'));
+require_once(app_file('shared/users.php'));
+require_once(app_file('shared/ajax.php'));
 
 handle_warnings();
 

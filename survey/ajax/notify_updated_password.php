@@ -6,8 +6,8 @@ if(!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry atte
 // perform all of the login valdation stuff
 require(app_file('survey/ajax/validate.php'));
 
-require_once(app_file('core/sendmail.php'));
-require_once(app_file('core/ajax.php'));
+require_once(app_file('shared/sendmail.php'));
+require_once(app_file('shared/ajax.php'));
 
 start_ob_logging();
 $userid = strtolower($_POST['userid']);

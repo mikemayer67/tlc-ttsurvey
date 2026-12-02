@@ -3,9 +3,9 @@ namespace tlc\tts;
 
 if(!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry attempt: ".__FILE__); die(); }
 
-require_once(app_file('core/cookiejar.php'));
-require_once(app_file('core/sendmail.php'));
-require_once(app_file('core/issue_reporter.php'));
+require_once(app_file('shared/cookiejar.php'));
+require_once(app_file('shared/sendmail.php'));
+require_once(app_file('shared/issue_reporter.php'));
 
 function process_bug_report()
 {

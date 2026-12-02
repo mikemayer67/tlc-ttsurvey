@@ -3,9 +3,9 @@ namespace tlc\tts;
 
 if (!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry attempt: " . __FILE__); die(); }
 
-require_once(app_file('core/login.php'));
-require_once(app_file('core/users.php'));
-require_once(app_file('core/imagelib.php'));
+require_once(app_file('shared/login.php'));
+require_once(app_file('shared/users.php'));
+require_once(app_file('shared/imagelib.php'));
 require_once(app_file('pdf/ttpdf_config.php'));
 require_once(app_file('pdf/ttpdf_utils.php'));
 require_once(app_file('vendor/autoload.php'));

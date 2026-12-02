@@ -5,8 +5,8 @@ if(!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry atte
 
 use mysqli_sql_exception;
 
-require_once(app_file('core/db.php'));
-require_once(app_file('core/logger.php'));
+require_once(app_file('shared/db.php'));
+require_once(app_file('shared/logger.php'));
 
 /**
  * Get all of the specified user's survey responsees

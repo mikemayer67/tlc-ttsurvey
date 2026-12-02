@@ -1,4 +1,4 @@
-import Sortable from '../../../js/sortable.esm.js';
+import Sortable from '../../../shared/js/sortable.esm.js';
 import arborist from './arborist.js';
 
 /// <reference path="./data-types.js" />

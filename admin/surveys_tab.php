@@ -3,8 +3,8 @@ namespace tlc\tts;
 
 if(!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry attempt: ".__FILE__); die(); }
 
-require_once(app_file('core/surveys.php'));
-require_once(app_file('core/question/group.php'));
+require_once(app_file('shared/surveys.php'));
+require_once(app_file('shared/question/group.php'));
 
 $nonce = gen_nonce('admin-surveys');
 
