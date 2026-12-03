@@ -16,7 +16,7 @@ export default function init(ce)
     $dialog.find('.line').hide();
     $dialog.find('.line.one').show().html('You have unsaved changes');
     $dialog.find('.line.two').show().html('If you switch surveys you, you will lose your changes');
-    $dialog.find('.ok').html('Switch Tabs');
+    $dialog.find('.ok').html('Switch Survey');
     $dialog.find('.cancel').html('Stay Here');
 
     const response = new Promise(resolve => {

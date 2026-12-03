@@ -80,22 +80,31 @@ function requires_initialization(function_name)
   }
 }
 
-function handle_exit_admin(event)
+async function handle_exit_admin(event)
 {
-  if( _is_dirty_fn?.() ) {
-    const tsm = $('#tab-switch-modal');
-    
-    tsm.find('button.cancel').on('click',function() { 
-      tsm.hide();
+  const is_dirty = _is_dirty_fn?.() ?? false;
+  if( is_dirty ) {
+    const $dialog = $('#modal-alert');
+
+    $dialog.addClass('has-cancel');
+    $dialog.find('.line').hide();
+    $dialog.find('.line.one').show().html('You have unsaved changes');
+    $dialog.find('.line.two').show().html('If you exit the dashboard, you may lose your changes');
+    $dialog.find('.ok').html('Exit Dashboard');
+    $dialog.find('.cancel').html('Stay Here');
+
+    const response = new Promise(resolve => {
+      $dialog.one('close', () => {
+        resolve( $dialog.prop('returnValue') === 'ok')
+      });
     });
-    tsm.find('button.confirm').on('click',function() { 
-      tsm.hide();
-      window.open(window.location.pathname,'ttt_survey');
-    });
-    tsm.show();
-  } else {
-    window.open(window.location.pathname,'ttt_survey');
+
+    $dialog[0].showModal();
+    const result = await response;
+    if(!result) { return }
   }
+
+  window.open(window.location.pathname,'ttt_survey');
 }
 
 function handle_admin_login() 
