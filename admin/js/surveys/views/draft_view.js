@@ -8,24 +8,26 @@ export default function init(ce)
 
   async function block_survey_select()
   {
-//    if( !is_dirty() ) { return Promise.resolve(false); }
     if( !is_dirty() ) { return false; }
 
-    return new Promise((resolve) =>  {
-      var tsm = $('#tab-switch-modal');
-      tsm.find('.tsm-type').html('surveys');
-      tsm.find('button.cancel').off('click').on('click',function() { 
-        $(this).off('click');
-        tsm.hide();
-        resolve(true);
+    const $dialog = $('#modal-alert');
+
+    $dialog.addClass('has-cancel');
+    $dialog.find('.line').hide();
+    $dialog.find('.line.one').show().html('You have unsaved changes');
+    $dialog.find('.line.two').show().html('If you switch surveys you, you will lose your changes');
+    $dialog.find('.ok').html('Switch Tabs');
+    $dialog.find('.cancel').html('Stay Here');
+
+    const response = new Promise(resolve => {
+      $dialog.one('close', () => {
+        resolve( $dialog.prop('returnValue') === 'cancel')
       });
-      tsm.find('button.confirm').off('click').on('click',function() { 
-        $(this).off('click');
-        tsm.hide();
-        resolve(false);
-      }).html("Switch Surveys");
-      tsm.show();
     });
+
+    $dialog[0].showModal();
+    const result = await response;
+    return result;
   }
 
   function select_survey()

@@ -7,19 +7,20 @@ import AdminLock from '../../admin/js/admin_lock.js';
 function preview_alert(line_one,line_two,ok_callback=null)
 {
   console.log("preview_alert('"+line_one+"', '"+line_two+"')");
-  const $plm = $('#preview-lock-modal');
-  const plm = $plm[0];
+  const $dialog = $('#modal-alert');
+  const dialog = $dialog[0];
 
-  $plm.find('.line.one').html(line_one);
-  $plm.find('.line.two').html(line_two);
-  $plm.find('button').off('click').on('click',function() {
-    plm.close();
+  $dialog.removeClass('has-cancel');
+  $dialog.find('.line').hide();
+  $dialog.find('.line.one').show().html(line_one);
+  $dialog.find('.line.two').show().html(line_two);
+  $dialog.find('.ok').html('OK');
+  $dialog.find('button').off('click').on('click',function() {
+    dialog.close();
     if(ok_callback) { ok_callback(); }
   });
   
-  if(!plm.open) { 
-    plm.showModal(); 
-  }
+  if(!dialog.open) { dialog.showModal(); }
 }
 
 let _admin_lock = AdminLock(

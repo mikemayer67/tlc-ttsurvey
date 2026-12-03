@@ -300,7 +300,7 @@ function add_option_editor($kwargs=[])
   echo "        <input type='radio' id='option-is-specific' name='scope' value='specific'>";
   echo "        Question specific (intended for this question only)";
   echo "      </label></div>";
-  echo "    <div class='submit-bar'>";
+  echo "    <div class='buttons'>";
   echo "      <button type='submit' id='option-ok' value='ok'>OK</button>";
   echo "      <button type='submit' id='option-cancel' value='cancel' formnovalidate>Cancel</button>";
   echo "    </div>";
