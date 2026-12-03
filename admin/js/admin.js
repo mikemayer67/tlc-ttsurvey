@@ -142,32 +142,39 @@ function handle_user_logout() {
   });
 }
 
-function handle_tab_change(event)
+async function handle_tab_change(event)
 {
   // only need to provide special handling of a tab change if there are unsaved changes.
   if(!_is_dirty_fn?.()) { return; }
 
+  // block the tab switch for now
   event.preventDefault();
 
   const new_tab = $(event.originalEvent.submitter).val();
   const new_tab_url = new URL(window.location.href);
   new_tab_url.searchParams.set('tab', new_tab);
 
-  const tsm = $('#tab-switch-modal');
-  if (tsm.length === 0) { throw new Error('admin tab DOM is missing #tab-switch-modal <div>'); }
+  const $dialog = $('#modal-alert');
 
-  tsm.find('.tsm-type').html('tabs');
+  $dialog.addClass('has-cancel');
+  $dialog.find('.line').hide();
+  $dialog.find('.line.one').show().html('You have unsaved changes');
+  $dialog.find('.line.two').show().html('If you switch tabs, you will lose your changes');
+  $dialog.find('.ok').html('Switch Tab');
+  $dialog.find('.cancel').html('Stay Here');
 
-  tsm.find('button.cancel').off('click').on('click',function() { 
-    tsm.hide();
+  const response = new Promise(resolve => {
+    $dialog.one('close', () => {
+      resolve( $dialog.prop('returnValue') === 'ok')
+    });
   });
 
-  tsm.find('button.confirm').off('click').on('click',function() { 
-    tsm.hide();
-    window.location.replace(new_tab_url);
-  }).html("Switch Tabs");
+  $dialog[0].showModal();
+  const result = await response;
 
-  tsm.show();
+  if(result) {
+    window.location.replace(new_tab_url);
+  }
 }
 
 function handle_lock_available() 
