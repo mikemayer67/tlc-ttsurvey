@@ -3,6 +3,8 @@ namespace tlc\tts;
 
 if(!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry attempt: ".__FILE__); die(); }
 
+require_once(app_file('admin/modal_alert.php'));
+
 log_mark("-------------- Start of Preview --------------");
 
 validate_and_retain_nonce('preview');
@@ -22,22 +24,7 @@ $preview_js   = filter_var($_POST['preview_js'] ?? false, FILTER_VALIDATE_BOOLEA
 $userid = active_userid();
 
 start_preview_page($survey_title,$userid,$preview_js);
-
-$img=img_uri("icons8/info.png");
-echo(" <!-- Preview Lock Modal -->");
-echo(" <div class='preview modal' id='preview-lock-modal'>");
-echo("   <div class='content'>");
-echo("     <img src='$img'>");
-echo("     <div class='text-box'>");
-echo("       <p class='line one'></p>");
-echo("       <p class='line two'></p>");
-echo("     </div>");
-echo("     <div class='buttons'>");
-echo("       <button class='confirm'>OK</button>");
-echo("     </div>");
-echo("   </div>");
-echo(" </div>");
-
+add_modal_alert();
 
 render_survey('preview',$content);
 

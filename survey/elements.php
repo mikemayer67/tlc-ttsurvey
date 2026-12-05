@@ -6,7 +6,19 @@ if(!defined('APP_DIR')) { http_response_code(405); error_log("Invalid entry atte
 require_once(app_file('shared/elements.php'));
 require_once(app_file('shared/utils/timestamps.php'));
 
-function start_survey_page($kwargs)
+/**
+ * Adds the header for the survey page
+ * 
+ * - Note that the provided submitted/draft times are unix timestamps.
+ * 
+ *  @param array{
+ *   title: string,
+ *   submitted?: int,
+ *   draft?: int,
+ * } $kwargs 
+ * @return void 
+ */
+function start_survey_page(array $kwargs)
 {
   start_header($kwargs['title']);
   add_tab_name('ttt_survey');
@@ -38,15 +50,12 @@ function start_survey_page($kwargs)
 
 /**
  * Adds the HTML for the center of the navbar for surveys
- *
- * Takes two options kwargs:
- *   - submitted : unix timestamp
- *   - draft     : unix timestampe
+ * 
+ * - Note that the provided submitted/draft times are unix timestamps.
  * 
  * @param array{
- *   submitted: string,
- *   draft: string,
- * } $kwargs
+ *   submitted?: int,
+ *   draft?: int,
  */
 function add_navbar_center_survey(array $kwargs) : void
 {
@@ -81,7 +90,14 @@ function add_navbar_center_survey(array $kwargs) : void
   }
 }
 
-function start_preview_page($title,$userid,$enable_js=true)
+/**
+ * Adds the header for the preview page
+ * @param string $title 
+ * @param string $userid 
+ * @param bool $enable_js 
+ * @return void 
+ */
+function start_preview_page(string $title,string $userid,bool $enable_js=true)
 {
   start_header($title);
   add_tab_name('ttt_preview');
@@ -90,7 +106,10 @@ function start_preview_page($title,$userid,$enable_js=true)
   if($enable_js) { 
     add_js_resources('survey');
   }
-  add_css_resources('survey',css_uri('preview'));
+  add_css_resources(
+    'survey',
+    css_uri('modal_alert','admin'),
+  );
 
   end_header();
 
@@ -105,10 +124,18 @@ function start_preview_page($title,$userid,$enable_js=true)
   start_body();
 }
 
-function add_navbar_center_preview($kwargs) {
+/**
+ * Adds the HTML for the center of the navbar for preview pages
+ * @return void 
+ */
+function add_navbar_center_preview() {
   echo '<b>Preview</b>';
 }
 
+/**
+ * Adds the header for a survey page when there is no active survey
+ * @return void 
+ */
 function start_nosurvey_page()
 {
   $context = 'survey';
@@ -126,7 +153,7 @@ function start_nosurvey_page()
   add_navbar(
     kwargs:['userid'=>$userid],
     callbacks:[
-      'add_navbar_center' => function(array $kwargs) : void {},
+      'add_navbar_center' => function() : void {},
       'add_navbar_right' => function(array $kwargs) : void {
         $userid = $kwargs['userid'] ?? null;
         if($userid) { add_user_menu($userid); }

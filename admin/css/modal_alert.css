@@ -1,0 +1,64 @@
+#ttt-body dialog.modal
+{
+  padding: 10px;
+  background:#f0f0f0;
+  border-width: 1px;
+  box-shadow: 4px 4px 6px #333;
+}
+
+#ttt-body dialog.modal::backdrop
+{
+  background-color:rgba(157,157,157,0.5);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+#ttt-body dialog.modal .content img {
+  width:32px;
+  height:32px;
+}
+
+#ttt-body dialog.modal .content .text-box {
+  display:inline-block;
+  border-bottom:solid 1px black;
+  padding:0 0.5em 0.5em;
+}
+
+#ttt-body dialog.modal .content .text-box p:first-child {
+  margin-left:0em;
+  font-weight:700;
+  font-size:100%;
+}
+
+#ttt-body dialog.modal .content .text-box p {
+  margin-left:1em;
+  font-style:italic;
+  font-size:90%;
+}
+
+#ttt-body dialog.modal div.buttons
+{
+  margin:10px 0 0 0;
+  height:min-content;
+}
+
+#ttt-body dialog.modal .content .buttons {
+  display:flex;
+  justify-content:center;
+  flex-direction: row-reverse;
+  gap:10px;
+}
+
+#ttt-body dialog.modal .content * {
+  background-color:inherit;
+}
+  
+#ttt-body dialog.modal .content p {
+  margin:0;
+  padding:0;
+}
+
+#ttt-body dialog.modal button {
+  padding:0.25em 0.5em;
+}
+

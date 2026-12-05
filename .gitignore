@@ -16,6 +16,7 @@ error_log
 archive/*
 MAMP*
 
+.vscode
 .vscode/*
 vendor
 

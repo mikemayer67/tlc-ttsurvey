@@ -7,6 +7,7 @@ require_once(app_file('shared/cookiejar.php'));
 require_once(app_file('shared/roles.php'));
 require_once(app_file('shared/elements.php'));
 require_once(app_file('admin/elements.php'));
+require_once(app_file('admin/modal_alert.php'));
 
 log_mark("-------------- Start of Admin Dashboard --------------");
 
@@ -111,6 +112,8 @@ if(!in_array($cur_tab,$active_tabs)) {
 //   for the current tab
 
 start_admin_page($cur_tab);
+add_modal_alert();
+add_modal_alert('prompt');
 
 $form_uri = app_uri('admin');
 $nonce = gen_nonce('admin');
@@ -134,38 +137,6 @@ if($admin_id) {
 }
 echo "</div>";
 echo "</form>";
-
-$img=img_uri("icons8/info.png");
-echo <<<HTMLMODAL
-<!-- Tab Switch Modal -->
-<div class='admin modal' id='tab-switch-modal'>
-  <div class='content' id='tab-switch-content'>
-    <img src='$img'>
-    <div class='text-box'>
-      <p>You have unsaved changes.</p>
-      <p>If you switch <span class='tsm-type'>tabs</span>, you will lose your changes.</p>
-    </div>
-    <div class='buttons'>
-      <button class='confirm'>Switch Tabs</button>
-      <button class='cancel'>Stay Here</button>
-    </div>
-  </div>
-</div>
-<!-- Admin Alert Modal -->
-<div class='admin modal' id='admin-alert-modal'>
-  <div class='content' id='admin-alert-content'>
-    <img src='$img'>
-    <div class='text-box'>
-      <p class='line one'></p>
-      <p class='line two'></p>
-    </div>
-    <div class='buttons'>
-      <button class='confirm'>OK</button>
-    </div>
-  </div>
-</div>
-HTMLMODAL;
-
 
 echo "<div class='body'>";
 

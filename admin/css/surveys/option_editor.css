@@ -1,0 +1,72 @@
+
+#ttt-body #option-editor div.prompt
+{
+  width:100%;
+  font-weight:bold;
+  font-size:110%;
+  border-bottom: black solid 1px;
+  margin-bottom: 10px;
+}
+
+#ttt-body #option-editor div.label
+{
+  margin-top: 10px;
+  margin-left: 10px;
+  font-weight:bold;
+}
+
+#ttt-body #option-editor input[type=text]
+{
+  width: 30em;
+  margin-left:20px;
+  margin-right:20px;
+  padding: 2px 5px;
+  background:white;
+  border-width:1px;
+}
+
+#ttt-body #option-editor div.wordcount
+{
+  font-size:75%;
+  color:black;
+  margin-right:20px;
+  margin-left:20px;
+  text-align:right;
+  display:none;
+}
+#ttt-body #option-editor div.wordcount.show
+{
+  display:block;
+}
+#ttt-body #option-editor div.wordcount.warning { 
+  color:darkorange; 
+  font-weight:700;
+}
+#ttt-body #option-editor div.wordcount.error   { 
+  color:darkred; 
+  font-weight:bold;
+}
+
+#ttt-body #option-editor div.locked.scope
+{
+  font-size:95%;
+  font-style:italic;
+  margin-left:30px;
+}
+
+#ttt-body #option-editor div.locked.scope.hidden
+{
+  display:none;
+}
+
+#ttt-body #option-editor div.radio
+{
+  width: 30em;
+  margin-left:20px;
+  padding: 2px 5px;
+}
+
+#ttt-body #option-editor label.radio:has(input:disabled)
+{
+  color:darkgray;
+}

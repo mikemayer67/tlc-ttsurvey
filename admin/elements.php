@@ -15,7 +15,9 @@ function start_admin_page($cur_tab='login')
   echo "<script>let _cur_tab = " . json_encode($cur_tab ?? "") . ";</script>";
   add_js_resources();
 
-  $css_uris = [];
+  $css_uris = [
+    css_uri('modal_alert','admin'),
+  ];
   if(file_exists(app_file("css/$cur_tab.css"))) {
     $css_uris[] = css_uri($cur_tab);
   }

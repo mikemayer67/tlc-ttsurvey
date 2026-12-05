@@ -1,4 +1,5 @@
 import {hide_status, show_status} from '../../admin.js'
+import modal_prompt from '../../modal_prompt.js'
 import {preview_handler} from './preview_handler.js';
 
 export default function init(ce)
@@ -8,23 +9,16 @@ export default function init(ce)
 
   async function block_survey_select()
   {
-    if( !is_dirty() ) { return Promise.resolve(false); }
+    if( !is_dirty() ) { return false; }
 
-    return new Promise((resolve) =>  {
-      var tsm = $('#tab-switch-modal');
-      tsm.find('.tsm-type').html('surveys');
-      tsm.find('button.cancel').off('click').on('click',function() { 
-        $(this).off('click');
-        tsm.hide();
-        resolve(true);
-      });
-      tsm.find('button.confirm').off('click').on('click',function() { 
-        $(this).off('click');
-        tsm.hide();
-        resolve(false);
-      }).html("Switch Surveys");
-      tsm.show();
+    const user_response = await modal_prompt({
+      line_one:'You have unsaved changes',
+      line_two:'If you switch surveys you, you will lose your changes',
+      ok_text:'Switch Survey',
+      cancel_text:'Stay Here',
     });
+
+    return user_response === 'cancel';
   }
 
   function select_survey()
