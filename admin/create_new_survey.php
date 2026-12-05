@@ -8,7 +8,15 @@ require_once(app_file('shared/db.php'));
 require_once(app_file('shared/logger.php'));
 require_once(app_file('shared/surveys.php'));
 
-class FailedToCreate extends \Exception {}
+class FailedToCreate extends \Exception {
+  public function getAppLocation() {
+    $location = $this->getFile() . "[" . $this->getLine() . "]";
+    if(str_starts_with($location,APP_DIR)) {
+      $location = substr($location,1+strlen(APP_DIR));
+    }
+    return $location;
+  }
+}
 
 /**
  * Creates a new survey entry in the database
@@ -41,7 +49,8 @@ function create_new_survey(string $name,?int $parent_id,?string &$error=null) : 
   catch(FailedToCreate $e)
   {
     MySQLRollback(safe:true);
-    $error = "Failed to create new survey (" . $e->getMessage() . ")";
+    log_error(join(": ",[$e->getMessage(),$e->getAppLocation()]));
+    $error = "Failed to create new survey";
     $survey_id = null;
   }
 
@@ -58,26 +67,14 @@ function create_new_survey(string $name,?int $parent_id,?string &$error=null) : 
 function clone_survey(int $child_id,int $parent_id) : void
 {
   $query = <<<SQL
-    INSERT into tlc_srv_survey_options
-    SELECT ?, option_id, option_str, question_id
-      FROM tlc_srv_survey_options
+    INSERT into tlc_srv_questions
+    SELECT question_id, ?, wording, question_type, question_flags, other, qualifier, intro, info
+      FROM tlc_srv_questions
      WHERE survey_id=?
   SQL;
   MySQLExecuteWithExceptionHandler(
     $query,
-    fn($e) => throw new FailedToCreate('Failed to copy survey options from cloned survey'),
-    'ii', $child_id,$parent_id
-  );
-
-  $query = <<<SQL
-    INSERT into tlc_srv_sections
-    SELECT ?, section_id, name, collapsible, intro
-      FROM tlc_srv_sections
-     WHERE survey_id=?
-  SQL;
-  MySQLExecuteWithExceptionHandler(
-    $query,
-    fn($e) => throw new FailedToCreate('Failed to copy survey sections from cloned survey'),
+    fn($e) => throw new FailedToCreate('Failed to copy survey questions from cloned survey'),
     'ii', $child_id,$parent_id
   );
 
@@ -94,14 +91,14 @@ function clone_survey(int $child_id,int $parent_id) : void
   );
 
   $query = <<<SQL
-    INSERT into tlc_srv_questions
-    SELECT question_id, ?, wording, question_type, question_flags, other, qualifier, intro, info
-      FROM tlc_srv_questions
+    INSERT into tlc_srv_sections
+    SELECT ?, section_id, name, collapsible, intro
+      FROM tlc_srv_sections
      WHERE survey_id=?
   SQL;
   MySQLExecuteWithExceptionHandler(
     $query,
-    fn($e) => throw new FailedToCreate('Failed to copy survey questions from cloned survey'),
+    fn($e) => throw new FailedToCreate('Failed to copy survey sections from cloned survey'),
     'ii', $child_id,$parent_id
   );
 
@@ -126,6 +123,18 @@ function clone_survey(int $child_id,int $parent_id) : void
   MySQLExecuteWithExceptionHandler(
     $query,
     fn($e) => throw new FailedToCreate('Failed to copy section content from cloned survey'),
+    'ii', $child_id,$parent_id
+  );
+
+  $query = <<<SQL
+    INSERT into tlc_srv_survey_options
+    SELECT ?, option_id, option_str, question_id
+      FROM tlc_srv_survey_options
+     WHERE survey_id=?
+  SQL;
+  MySQLExecuteWithExceptionHandler(
+    $query,
+    fn($e) => throw new FailedToCreate('Failed to copy survey options from cloned survey'),
     'ii', $child_id,$parent_id
   );
 

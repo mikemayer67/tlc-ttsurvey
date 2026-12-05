@@ -29,8 +29,11 @@ function send_ajax_response(array $data, int $http_code=200) : never
  * @param string $message 
  * @return never
  */
+#[ExcludeFromLogTrace]
 function send_ajax_failure(string $message) : never
 {
+  $errid = bin2hex(random_bytes(3));
+  log_error("[$errid]AJAX_FAILURE: $message");
   send_ajax_response(['success'=>false, 'reason'=>$message], 200);
 }
 
