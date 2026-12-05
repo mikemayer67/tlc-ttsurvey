@@ -92,7 +92,7 @@ export default function init(ce)
       if(data.success) {
         ce.controls.add_new_survey(data.survey);
       } else {
-        alert('Failed to create new survey: ' + error);
+        alert('Failed to create new survey: ' + data.reason);
       }
     })
     .fail( function(jqXHR,textStatus,errorThrown) {
