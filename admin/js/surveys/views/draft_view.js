@@ -1,4 +1,5 @@
 import {hide_status, show_status} from '../../admin.js'
+import modal_prompt from '../../modal_prompt.js'
 import {preview_handler} from './preview_handler.js';
 
 export default function init(ce)
@@ -10,24 +11,14 @@ export default function init(ce)
   {
     if( !is_dirty() ) { return false; }
 
-    const $dialog = $('#modal-alert');
-
-    $dialog.addClass('has-cancel');
-    $dialog.find('.line').hide();
-    $dialog.find('.line.one').show().html('You have unsaved changes');
-    $dialog.find('.line.two').show().html('If you switch surveys you, you will lose your changes');
-    $dialog.find('.ok').html('Switch Survey');
-    $dialog.find('.cancel').html('Stay Here');
-
-    const response = new Promise(resolve => {
-      $dialog.one('close', () => {
-        resolve( $dialog.prop('returnValue') === 'cancel')
-      });
+    const user_response = await modal_prompt({
+      line_one:'You have unsaved changes',
+      line_two:'If you switch surveys you, you will lose your changes',
+      ok_text:'Switch Survey',
+      cancel_text:'Stay Here',
     });
 
-    $dialog[0].showModal();
-    const result = await response;
-    return result;
+    return user_response === 'cancel';
   }
 
   function select_survey()

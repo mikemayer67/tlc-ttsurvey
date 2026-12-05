@@ -1,4 +1,4 @@
-#modal-alert
+#ttt-body dialog.modal
 {
   padding: 10px;
   background:#f0f0f0;
@@ -6,66 +6,59 @@
   box-shadow: 4px 4px 6px #333;
 }
 
-#modal-alert::backdrop
+#ttt-body dialog.modal::backdrop
 {
   background-color:rgba(157,157,157,0.5);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(2px);
 }
 
-#modal-alert .content img {
+#ttt-body dialog.modal .content img {
   width:32px;
   height:32px;
 }
 
-#modal-alert .content .text-box {
+#ttt-body dialog.modal .content .text-box {
   display:inline-block;
   border-bottom:solid 1px black;
   padding:0 0.5em 0.5em;
 }
 
-#modal-alert .content .text-box p:first-child {
+#ttt-body dialog.modal .content .text-box p:first-child {
   margin-left:0em;
   font-weight:700;
   font-size:100%;
 }
 
-#modal-alert .content .text-box p {
+#ttt-body dialog.modal .content .text-box p {
   margin-left:1em;
   font-style:italic;
   font-size:90%;
 }
 
-#modal-alert div.buttons
+#ttt-body dialog.modal div.buttons
 {
   margin:10px 0 0 0;
   height:min-content;
 }
 
-#modal-alert .content .buttons {
+#ttt-body dialog.modal .content .buttons {
   display:flex;
   justify-content:center;
+  flex-direction: row-reverse;
   gap:10px;
 }
 
-#modal-alert .content * {
+#ttt-body dialog.modal .content * {
   background-color:inherit;
 }
   
-#modal-alert .content p {
+#ttt-body dialog.modal .content p {
   margin:0;
   padding:0;
 }
 
-#modal-alert button {
+#ttt-body dialog.modal button {
   padding:0.25em 0.5em;
-}
-
-#modal-alert button.cancel {
-  display:none;
-}
-
-#modal-alert.has-cancel button.cancel {
-  display:block;
 }
 

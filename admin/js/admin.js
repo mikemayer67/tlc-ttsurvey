@@ -1,4 +1,6 @@
 import AdminLock from './admin_lock.js';
+import modal_alert from './modal_alert.js';
+import modal_prompt from './modal_prompt.js';
 
 /**
  * @typedef {Object} AdminInitArgs
@@ -80,31 +82,23 @@ function requires_initialization(function_name)
   }
 }
 
-async function handle_exit_admin(event)
+async function handle_exit_admin()
 {
   const is_dirty = _is_dirty_fn?.() ?? false;
-  if( is_dirty ) {
-    const $dialog = $('#modal-alert');
-
-    $dialog.addClass('has-cancel');
-    $dialog.find('.line').hide();
-    $dialog.find('.line.one').show().html('You have unsaved changes');
-    $dialog.find('.line.two').show().html('If you exit the dashboard, you may lose your changes');
-    $dialog.find('.ok').html('Exit Dashboard');
-    $dialog.find('.cancel').html('Stay Here');
-
-    const response = new Promise(resolve => {
-      $dialog.one('close', () => {
-        resolve( $dialog.prop('returnValue') === 'ok')
-      });
-    });
-
-    $dialog[0].showModal();
-    const result = await response;
-    if(!result) { return }
+  if(!is_dirty) { 
+    window.open(window.location.pathname, 'ttt_survey'); 
+    return;
   }
 
-  window.open(window.location.pathname,'ttt_survey');
+  const user_response = await modal_prompt({
+    line_one: 'You have unsaved changes',
+    line_two: 'If you exit the dashboard, you may lose your changes',
+    ok_text: 'Exit Dashboard',
+    cancel_text: 'Stay Here',
+    on_ok: (e) => {
+      window.open(window.location.pathname,'ttt_survey');
+    }
+  });
 }
 
 function handle_admin_login() 
@@ -151,28 +145,18 @@ async function handle_tab_change(event)
   event.preventDefault();
 
   const new_tab = $(event.originalEvent.submitter).val();
-  const new_tab_url = new URL(window.location.href);
-  new_tab_url.searchParams.set('tab', new_tab);
 
-  const $dialog = $('#modal-alert');
-
-  $dialog.addClass('has-cancel');
-  $dialog.find('.line').hide();
-  $dialog.find('.line.one').show().html('You have unsaved changes');
-  $dialog.find('.line.two').show().html('If you switch tabs, you will lose your changes');
-  $dialog.find('.ok').html('Switch Tab');
-  $dialog.find('.cancel').html('Stay Here');
-
-  const response = new Promise(resolve => {
-    $dialog.one('close', () => {
-      resolve( $dialog.prop('returnValue') === 'ok')
-    });
+  const user_response = await modal_prompt({
+    line_one:'You have unsaved changes',
+    line_two:'If you switch tabs, you will lose your changes',
+    ok_text:'Switch Tab',
+    cancel_text:'Stay Here',
   });
 
-  $dialog[0].showModal();
-  const result = await response;
+  if(user_response === 'ok') {
+    const new_tab_url = new URL(window.location.href);
+    new_tab_url.searchParams.set('tab', new_tab);
 
-  if(result) {
     window.location.replace(new_tab_url);
   }
 }
@@ -183,32 +167,32 @@ function handle_lock_available()
   if(_cur_tab.length > 0) {
     url.searchParams.set('tab', _cur_tab);
   }
-  admin_alert(
-    "Admin Dashboard lock has been released",
-    "You are free to start making edits",
-    function () { window.location.replace(url.toString()); },
-  );
+  modal_alert({
+    line_one: 'Admin Dashboard lock has been released',
+    line_two: 'You are free to start making edits',
+    on_complete: () =>  { window.location.replace(url.toString()) },
+  });
 }
 
 function handle_lock_key_changed()
 {
-  admin_alert(
-    "While you were away, someone else obtained and released a lock on the Admin Dashboard.",
-    "This page will be reloaded to pick up any changes they may have made.",
-    function() { window.location.reload(); }
-  );
+  modal_alert({
+    line_one:'While you were away, someone else obtained and released a lock on the Admin Dashboard.',
+    line_two:'This page will be reloaded to pick up any changes they may have made.',
+    on_complete: () => { window.location.reload() },
+  });
 }
 
 function handle_expiring_lock()
 {
-  admin_alert(
-    "You are about to lose your lock on the Admin Dashboard due to inactivity.",
-    "Acknowledge to try to retain it",
-    function() {
+  modal_alert({
+    line_one: 'You are about to lose your lock on the Admin Dashboard due to inactivity.',
+    line_two: 'Acknowledge to try to retain it',
+    on_complete: () => {
       // responding to the alert is an action, so let the admin lock know
       _admin_lock.jiggle();
-    }
-  );
+    },
+  });
 }
 
 function handle_lost_lock(locked_by)
@@ -217,11 +201,11 @@ function handle_lost_lock(locked_by)
   if(_cur_tab.length > 0) {
     url.searchParams.set('tab', _cur_tab);
   }
-  admin_alert(
-    "While you were away, you lost your lock on the Admiin Dashboard.",
-    "It was acquired by "+locked_by,
-    function () { window.location.replace(url.toString()); },
-  );
+  modal_alert({
+    line_one: 'While you were away, you lost your lock on the Admin Dashboard.',
+    line_two: 'It was acquired by '+locked_by,
+    on_complete: () => { window.location.replace(url.toString()) },
+  });
 }
 
 function handle_lock_state_update(timeout, locked_by=null) 
@@ -255,26 +239,4 @@ export function show_status(level,msg)
   clearTimeout(_status_timer);
   _status_timer = null;
   $_admin_status.removeClass('none').addClass(level).html(msg);
-}
-
-/**
- * Displays the common admin alert modal dialog box and call the (optional)
- *   callback when the ok button is pressed
- * @param {string} line_one 
- * @param {null|string} line_two 
- * @param {null|function} ok_callback 
- */
-export function admin_alert(line_one,line_two=null,ok_callback=null)
-{
-  const aam = $('#admin-alert-modal');
-
-  aam.find('.line.one').html(line_one);
-  if(line_two) { aam.find('.line.two').html(line_two).show(); }
-  else         { aam.find('.line.two').hide(); }
-
-  aam.find('button').prop('disabled',false).off('click').on('click',function() {
-    aam.hide();
-    if(ok_callback) { ok_callback(); }
-  });
-  aam.show();
 }
